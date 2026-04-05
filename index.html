@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Pondatti 💋</title>
+
+<style>
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ffd6eb,#d6c1ff);
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+/* Pages */
+.page {display:none; padding:20px;}
+.active {display:block;}
+
+/* Buttons */
+button{
+  padding:12px 20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  background:rgba(255,255,255,0.2);
+  color:white;
+  font-size:16px;
+  backdrop-filter: blur(10px);
+}
+
+/* Glass box */
+.box{
+  background:rgba(255,255,255,0.2);
+  padding:20px;
+  border-radius:20px;
+  backdrop-filter: blur(15px);
+  margin:20px;
+}
+
+/* 🌸 SOFT PETALS */
+.petal{
+  position:fixed;
+  top:-50px;
+  width:12px;
+  height:20px;
+  background: radial-gradient(circle at 30% 30%, #ff9ecb, #ff4f81);
+  border-radius:50%;
+  opacity:0.7;
+  filter: blur(1px);
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh) translateX(0px) rotate(0deg);}
+  50%{transform:translateY(50vh) translateX(25px) rotate(180deg);}
+  100%{transform:translateY(110vh) translateX(-25px) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" src="song.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="home">
+<h2>Choose one 💖</h2>
+<button onclick="openPage('b2025')">2025 Brithday wish 🫶🏻</button>
+<button onclick="openPage('b2026')">2026 pondatii ku Adv surprise 🤭</button>
+</div>
+
+<!-- 2025 PAGE -->
+<div class="page" id="b2025">
+<h2>Neanachan dii kunjuu 🤭</h2>
+<p>Heeeww parunga 😉🤭</p>
+<button onclick="start2025()">Open</button>
+</div>
+
+<!-- FINAL LETTER -->
+<div class="page" id="letter">
+<div class="box">
+<h2>HAPPY BIRTHDAY NGA MADAM 🤍🫶🏻</h2>
+<p style="text-align:left">
+
+Madam madam madam.....en chella madam en thangaaa madammm kochikathinga madamm 😁🤌🏻 plssss...... birthday ku wish pannama....ungala block pannathuku iam sryyy.....🙇🏻‍♂️....manichirungooo.....
+But God has planned.....Ithuku Aduthu vara pora ella birthday kum unga purushan....athavathu....naantha nga....antha kuduthu vecha paiyan...😅🥹🙈!!! So kochikathinga........madammm....madammmm !!!
+Unga kita onu sollanum 👉🏻👈🏻🙈 athu....athu vanthuuu ........
+I love you nga madamm 🙈 and wish you 18th Happy poranthaanalunga madam 😁🫶🏻🙈!!!....
+Ummmmmmmmaaaahhhh 💋....
+
+</p>
+<button onclick="backHome()">BACK</button>
+</div>
+</div>
+
+<!-- 2026 PAGE -->
+<div class="page" id="b2026">
+<h2>How ur hubbyyyy calls u 🫶🏻</h2>
+<button onclick="alert('Ada kunjayyyyy 😘 I love youuuu 💋')">Pondattiiiiiiii 💋</button>
+<button onclick="finalSurprise()">en Alaguuu chellaaa bujuku pondattiiiiiiiiiiii 💋</button>
+</div>
+
+<!-- FINAL ADV LETTER -->
+<div class="page" id="final">
+<div class="box">
+<h2>Advance Happiest Birthday My cutie pie 🤍🎀🪐😚🥹🫶🏻!!</h2>
+<p style="text-align:left">
+
+Haiii diii thangaaa kattyy....en vaira kattyy en Alaguuu pinkyyy pani kutyyyy 🐷💋😚🤌🏻!!!....
+Ena sollrathu nu therla 😅...
+🥹🫶🏻....first of all........Naa un kitaaa oruuu periyaaaaa sorryyyyyy 🙇🏻‍♂️🙇🏻‍♂️🙇🏻‍♂️...and oru periyaaaa Thankyou 🥹😭.!!!...
+
+</p>
+</div>
+</div>
+
+<script>
+
+/* PAGE NAV */
+function openPage(id){
+  document.getElementById("music").play().catch(()=>{});
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function backHome(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+}
+
+/* 🌸 PETAL RAIN */
+function createPetal(){
+  let p=document.createElement("div");
+  p.className="petal";
+
+  p.style.left=Math.random()*100+"vw";
+  p.style.width=(10+Math.random()*15)+"px";
+  p.style.height=(15+Math.random()*20)+"px";
+
+  p.style.animationDuration=(4+Math.random()*4)+"s";
+
+  document.body.appendChild(p);
+
+  setTimeout(()=>p.remove(),8000);
+}
+
+function rainPetals(){
+  setInterval(createPetal,200);
+}
+
+/* FLOW */
+function start2025(){
+  rainPetals();
+  setTimeout(()=>openPage('letter'),4000);
+}
+
+function finalSurprise(){
+  rainPetals();
+  setTimeout(()=>openPage('final'),4000);
+}
+
+</script>
+
+</body>
+</html>
